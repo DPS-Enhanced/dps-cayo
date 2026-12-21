@@ -2,7 +2,7 @@
 
 # dps-cayo
 
-Switches on the game's own Cayo Perico island, and nothing else.
+Switches on the game's own Cayo Perico island, and draws it on the map.
 
 ## What it is for
 
@@ -31,7 +31,10 @@ a police station, storage, a lab, a bridge or tunnel to the mainland. Remove the
 pack ships with, or the island is requested twice. Switch off any prop group here that a pack
 replaces. For example, turn off the mansion gate and fences if a mansion pack opens the compound.
 
-**With a minimap pack.** This does not draw the island on the map. Use a minimap resource for that.
+**The island on the map.** `map.lua` draws the island on the minimap and lets the big map scroll
+out to it. The picture and the loader file come from a map art resource, set in `Config.Map`
+(the BigDaddy postal map by default). That resource must be running and must not draw the island
+itself. Each step writes a line starting `[dps-cayo] map:` to the game log. Not seen in game yet.
 
 ## Requirements
 
@@ -54,6 +57,7 @@ loaded until they reconnect.
 |---|---|
 | `Config.Base` | The island's own files. Leave as it is. |
 | `Config.Parts` | Groups of props, each with `on = true` or `false`. |
+| `Config.Map` | The island on the map: `on`, the art resource, its loader file, the picture's file and name, the island's middle and the width of one map piece. |
 | `Config.Area` | The island centre, and the distances at which a player counts as arriving (`enter`) and leaving (`leave`). |
 | `Config.IslandPeds`, `Config.IslandSound`, `Config.Waves` | Ambient peds, ambient sound and the calmer sea near the island. |
 
