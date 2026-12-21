@@ -26,6 +26,13 @@ local atIsland = false
 local function setAtIsland(on)
     if atIsland == on then return end
     atIsland = on
+    -- The game's own map of the island, on the minimap and in the pause menu. While it is on,
+    -- the game draws the island in place of Los Santos.
+    if Config.Map and Config.Map.gameMapAtIsland then
+        -- A game without this call must still get the island's people, sound and sea below.
+        local ok, why = pcall(SetUseIslandMap, on)
+        print(('[dps-cayo] map: the game\'s island map is %s%s'):format(on and 'on' or 'off', ok and '' or (' (the call failed: %s)'):format(why)))
+    end
     if Config.IslandPeds then SetScenarioGroupEnabled('Heist_Island_Peds', on) end
     if Config.IslandSound then
         SetAmbientZoneListStatePersistent('AZL_DLC_Hei4_Island_Zones', on, true)
