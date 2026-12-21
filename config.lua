@@ -69,7 +69,12 @@ Config.Parts = {
 -- The island on the minimap and the big map. The picture and the loader file are in the map art
 -- resource (art). middle is the middle of the island in the world. pieceWidth is how wide one
 -- map piece is, so the island lines up with the sea around it.
+-- gameMapAtIsland: near the island the game's own island map takes the place of Los Santos on
+-- the minimap and in the pause menu, and goes back when the player leaves. This is the game's
+-- art, not the art resource's. It is the part that shows on GTAV Enhanced, where an extra map
+-- piece is not drawn yet.
 Config.Map = {
+    gameMapAtIsland = true,
     on = true,
     art = 'BigDaddy-PostalMap',
     loader = 'MINIMAP_LOADER.gfx',

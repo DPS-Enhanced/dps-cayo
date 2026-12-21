@@ -34,7 +34,12 @@ replaces. For example, turn off the mansion gate and fences if a mansion pack op
 **The island on the map.** `map.lua` draws the island on the minimap and lets the big map scroll
 out to it. The picture and the loader file come from a map art resource, set in `Config.Map`
 (the BigDaddy postal map by default). That resource must be running and must not draw the island
-itself. Each step writes a line starting `[dps-cayo] map:` to the game log. Not seen in game yet.
+itself. Each step writes a line starting `[dps-cayo] map:` to the game log.
+
+On GTAV Enhanced the extra piece is not drawn yet: the steps all run, and nothing shows. So
+there is a second way, on by default (`Config.Map.gameMapAtIsland`). Near the island the game's
+own island map takes the place of Los Santos on the minimap and in the pause menu, and goes back
+when the player leaves. Not seen in game yet.
 
 ## Requirements
 
@@ -57,7 +62,7 @@ loaded until they reconnect.
 |---|---|
 | `Config.Base` | The island's own files. Leave as it is. |
 | `Config.Parts` | Groups of props, each with `on = true` or `false`. |
-| `Config.Map` | The island on the map: `on`, the art resource, its loader file, the picture's file and name, the island's middle and the width of one map piece. |
+| `Config.Map` | The island on the map: `gameMapAtIsland` (the game's own island map while near the island), `on`, the art resource, its loader file, the picture's file and name, the island's middle and the width of one map piece. |
 | `Config.Area` | The island centre, and the distances at which a player counts as arriving (`enter`) and leaving (`leave`). |
 | `Config.IslandPeds`, `Config.IslandSound`, `Config.Waves` | Ambient peds, ambient sound and the calmer sea near the island. |
 
