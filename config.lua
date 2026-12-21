@@ -66,6 +66,19 @@ Config.Parts = {
     { name = 'Remains cage',                on = false, ipls = { 'h4_mansion_remains_cage' } },
 }
 
+-- The island on the minimap and the big map. The picture and the loader file are in the map art
+-- resource (art). middle is the middle of the island in the world. pieceWidth is how wide one
+-- map piece is, so the island lines up with the sea around it.
+Config.Map = {
+    on = true,
+    art = 'BigDaddy-PostalMap',
+    loader = 'MINIMAP_LOADER.gfx',
+    dict = 'cayo',
+    name = 'minimap_sea_5_5',
+    middle = vec2(4859.6, -5099.9),
+    pieceWidth = 4500.0,
+}
+
 -- Near the island only (how close counts as "at the island").
 Config.Area = { x = 4840.0, y = -5174.0, enter = 2200.0, leave = 2450.0 }
 
